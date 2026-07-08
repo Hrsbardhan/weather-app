@@ -493,3 +493,5 @@ window.onload = () => {
 // Error handling improvements
 
 // Search feature implementation completed
+
+// Geolocation feature
