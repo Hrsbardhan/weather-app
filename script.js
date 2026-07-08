@@ -501,3 +501,5 @@ window.onload = () => {
 // Temperature conversion
 
 // Local storage support
+
+// Error handling improvements
