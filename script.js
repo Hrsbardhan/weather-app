@@ -485,3 +485,5 @@ window.onload = () => {
 // Geolocation feature
 
 // Forecast module
+
+// Temperature conversion
