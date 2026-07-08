@@ -157,6 +157,7 @@ function showError(message){
 async function getWeather(city){
 
     try{
+        document.getElementById("loader").classList.remove("hidden");
 
         const response = await fetch(
             `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY}`
@@ -171,6 +172,7 @@ async function getWeather(city){
         const data = await response.json();
 
         displayWeather(data);
+        document.getElementById("loader").classList.add("hidden");
 
         saveRecentCity(city);
 
@@ -195,7 +197,7 @@ async function getWeather(city){
 async function getWeatherByLocation(lat,lon){
 
     try{
-
+        document.getElementById("loader").classList.remove("hidden");
         const response = await fetch(
             `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${API_KEY}`
         );
@@ -209,6 +211,7 @@ async function getWeatherByLocation(lat,lon){
         const data = await response.json();
 
         displayWeather(data);
+        document.getElementById("loader").classList.add("hidden");
 
         saveRecentCity(data.name);
 
@@ -251,8 +254,20 @@ function displayWeather(data){
     pressure.innerHTML = data.main.pressure + " hPa";
 
     feelsLike.innerHTML = data.main.feels_like.toFixed(1) + " °C";
+    document.getElementById("sunrise").innerHTML=
+new Date(data.sys.sunrise*1000).toLocaleTimeString();
 
-    condition.innerHTML = data.weather[0].description;
+document.getElementById("sunset").innerHTML=
+new Date(data.sys.sunset*1000).toLocaleTimeString();
+
+condition.innerHTML=`
+<img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@4x.png"
+class="w-24 mx-auto">
+
+<p class="capitalize text-xl">
+${data.weather[0].description}
+</p>
+`;
 
     changeBackground(data.weather[0].main);
 
@@ -473,7 +488,11 @@ recentCities.addEventListener("change", function(){
 // Default Weather (Optional)
 // ===================================
 
-window.onload = () => {
+window.onload=()=>{
+
+    const date=new Date();
+    
+    document.getElementById("todayDate").innerHTML=date.toDateString();
 
     loadRecentCities();
 
