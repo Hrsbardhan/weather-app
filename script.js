@@ -483,3 +483,5 @@ window.onload = () => {
 // Search feature implementation completed
 
 // Geolocation feature
+
+// Forecast module
