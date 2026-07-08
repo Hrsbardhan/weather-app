@@ -499,3 +499,5 @@ window.onload = () => {
 // Forecast module
 
 // Temperature conversion
+
+// Local storage support
